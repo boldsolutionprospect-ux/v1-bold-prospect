@@ -1,0 +1,6 @@
+{
+  "name": "SecureAuth Enterprise",
+  "description": "A high-end authentication system following DDD and MVC patterns, featuring JWT, 2FA, and OAuth 2.0.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

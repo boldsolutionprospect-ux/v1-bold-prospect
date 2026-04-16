@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0061d5;
+  --color-primary-dark: #004bb5;
+  --color-accent-green: #22c55e;
+  --color-bg-light: #f9fafb;
+  --color-input-bg: #f3f4f6;
+  --color-text-main: #111827;
+  --color-text-muted: #6b7280;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-text-main font-sans antialiased;
+  }
+}
+
+@layer components {
+  .split-layout {
+    @apply grid grid-cols-1 lg:grid-cols-2 min-h-screen;
+  }
+
+  .hero-side {
+    @apply hidden lg:flex flex-col items-center justify-center p-16 text-white relative overflow-hidden;
+    background-color: #0061d5;
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(210,100%,45%,1) 0, transparent 50%), 
+      radial-gradient(at 50% 0%, hsla(220,100%,40%,1) 0, transparent 50%), 
+      radial-gradient(at 100% 0%, hsla(160,100%,35%,1) 0, transparent 50%);
+  }
+
+  .hero-side::before {
+    content: "";
+    @apply absolute inset-0 opacity-[0.03] pointer-events-none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  .form-side {
+    @apply flex flex-col items-center justify-center p-8 lg:p-16 bg-white overflow-y-auto relative;
+  }
+
+  .btn-google {
+    @apply w-full bg-white border border-slate-200 text-slate-700 font-semibold py-3 rounded-lg flex items-center justify-center gap-3 transition-all duration-300 hover:bg-primary hover:text-white hover:border-primary active:scale-[0.98] shadow-sm;
+  }
+
+  .input-label {
+    @apply text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5 block;
+  }
+
+  .form-input {
+    @apply w-full bg-input-bg border-none rounded-lg px-4 py-3 text-slate-900 transition-all duration-200 outline-none focus:ring-2 focus:ring-primary/20;
+  }
+
+  .btn-submit {
+    @apply w-full bg-primary text-white font-semibold py-3.5 rounded-lg flex items-center justify-center gap-2 transition-all duration-200 hover:bg-primary-dark active:scale-[0.98];
+  }
+
+  .success-card {
+    @apply bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 w-full max-w-sm;
+  }
+}
+
